@@ -182,53 +182,12 @@
         }
 
 
-        .sub-service-link {
+        .sub-service-item {
             display: flex;
             flex-direction: column;
             height: 100%;
-            text-decoration: none;
-            color: inherit;
             border-radius: 1rem;
         }
-
-        .sub-service-link:hover,
-        .sub-service-link:focus {
-            text-decoration: none;
-            color: inherit;
-            outline: none;
-        }
-
-
-        .store-badge {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            background: #D93438;
-            color: white;
-            padding: 10px 24px;
-            border-radius: 25px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            letter-spacing: 0.02em;
-            min-height: 42px;
-            white-space: nowrap;
-            transition: background 0.25s ease, box-shadow 0.25s ease;
-            box-shadow: 0 2px 8px rgba(217, 52, 56, 0.2);
-            flex-shrink: 0;
-        }
-
-        .store-badge svg {
-            width: 15px;
-            height: 15px;
-            flex-shrink: 0;
-        }
-
-        .sub-service-card:hover .store-badge {
-            background: #b92d30;
-            box-shadow: 0 4px 14px rgba(217, 52, 56, 0.3);
-        }
-
 
         :root {
             --brand-dark-bg: #1a1a1a;
@@ -291,11 +250,6 @@
                 opacity: 0.5;
             }
 
-            .store-badge {
-                padding: 8px 18px;
-                font-size: 0.8rem;
-                min-height: 38px;
-            }
         }
 
 
@@ -534,10 +488,9 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
 
 
-                <a href="https://store.trndk.com/services?category=Growth+Services" target="_blank"
-                    rel="noopener noreferrer" class="sub-service-link">
+                <div class="sub-service-item">
                     <div
-                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer">
+                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300">
                         <div class="aspect-[4/3] overflow-hidden relative">
                             <img src="images/Rapid-growth/33.jpg" alt="Followers"
                                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
@@ -547,27 +500,19 @@
                                     data-ar="متابعين">Followers</span>
                             </div>
                         </div>
-                        <div class="p-5 flex items-center justify-between">
+                        <div class="p-5">
                             <h3 class="text-lg font-bold text-dark"
                                 data-en="Followers: Facebook – TikTok – Instagram – Snapchat"
                                 data-ar="متابعين: فيسبوك – تيك توك – إنستغرام – سناب شات">Followers: Facebook – TikTok –
                                 Instagram – Snapchat</h3>
-                            <span class="store-badge" data-en="Order Now" data-ar="اطلب الآن">
-                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
-                                </svg>
-                                Order Now
-                            </span>
                         </div>
                     </div>
-                </a>
+                </div>
 
 
-                <a href="https://store.trndk.com/services?category=Growth+Services" target="_blank"
-                    rel="noopener noreferrer" class="sub-service-link">
+                <div class="sub-service-item">
                     <div
-                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer">
+                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300">
                         <div class="aspect-[4/3] overflow-hidden relative">
                             <img src="images/Rapid-growth/34.jpg" alt="Views"
                                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
@@ -577,27 +522,19 @@
                                     data-ar="مشاهدات">Views</span>
                             </div>
                         </div>
-                        <div class="p-5 flex items-center justify-between">
+                        <div class="p-5">
                             <h3 class="text-lg font-bold text-dark"
                                 data-en="Views: Facebook – TikTok – Instagram – Snapchat"
                                 data-ar="مشاهدات: فيسبوك – تيك توك – إنستغرام – سناب شات">Views: Facebook – TikTok –
                                 Instagram – Snapchat</h3>
-                            <span class="store-badge" data-en="Order Now" data-ar="اطلب الآن">
-                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
-                                </svg>
-                                Order Now
-                            </span>
                         </div>
                     </div>
-                </a>
+                </div>
 
 
-                <a href="https://store.trndk.com/services?category=Growth+Services" target="_blank"
-                    rel="noopener noreferrer" class="sub-service-link">
+                <div class="sub-service-item">
                     <div
-                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer">
+                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300">
                         <div class="aspect-[4/3] overflow-hidden relative">
                             <img src="images/Rapid-growth/35.jpg" alt="Likes"
                                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
@@ -607,27 +544,19 @@
                                     data-ar="إعجابات">Likes</span>
                             </div>
                         </div>
-                        <div class="p-5 flex items-center justify-between">
+                        <div class="p-5">
                             <h3 class="text-lg font-bold text-dark"
                                 data-en="Likes: Facebook – TikTok – Instagram – Snapchat"
                                 data-ar="إعجابات: فيسبوك – تيك توك – إنستغرام – سناب شات">Likes: Facebook – TikTok –
                                 Instagram – Snapchat</h3>
-                            <span class="store-badge" data-en="Order Now" data-ar="اطلب الآن">
-                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
-                                </svg>
-                                Order Now
-                            </span>
                         </div>
                     </div>
-                </a>
+                </div>
 
 
-                <a href="https://store.trndk.com/services?category=Growth+Services" target="_blank"
-                    rel="noopener noreferrer" class="sub-service-link">
+                <div class="sub-service-item">
                     <div
-                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer">
+                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300">
                         <div class="aspect-[4/3] overflow-hidden relative">
                             <img src="images/Rapid-growth/36.jpg" alt="Shares"
                                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
@@ -637,27 +566,19 @@
                                     data-ar="مشاركات">Shares</span>
                             </div>
                         </div>
-                        <div class="p-5 flex items-center justify-between">
+                        <div class="p-5">
                             <h3 class="text-lg font-bold text-dark"
                                 data-en="Shares: Facebook – TikTok – Instagram – Snapchat"
                                 data-ar="مشاركات: فيسبوك – تيك توك – إنستغرام – سناب شات">Shares: Facebook – TikTok –
                                 Instagram – Snapchat</h3>
-                            <span class="store-badge" data-en="Order Now" data-ar="اطلب الآن">
-                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
-                                </svg>
-                                Order Now
-                            </span>
                         </div>
                     </div>
-                </a>
+                </div>
 
 
-                <a href="https://store.trndk.com/services?category=Growth+Services" target="_blank"
-                    rel="noopener noreferrer" class="sub-service-link">
+                <div class="sub-service-item">
                     <div
-                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer">
+                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300">
                         <div class="aspect-[4/3] overflow-hidden relative">
                             <img src="images/Rapid-growth/37.jpg" alt="Facebook Verification"
                                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
@@ -667,25 +588,17 @@
                                     data-ar="توثيق فيسبوك">Facebook Verification</span>
                             </div>
                         </div>
-                        <div class="p-5 flex items-center justify-between">
+                        <div class="p-5">
                             <h3 class="text-lg font-bold text-dark" data-en="Facebook Verification Subscription"
                                 data-ar="اشتراك توثيق فيسبوك">Facebook Verification Subscription</h3>
-                            <span class="store-badge" data-en="Order Now" data-ar="اطلب الآن">
-                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
-                                </svg>
-                                Order Now
-                            </span>
                         </div>
                     </div>
-                </a>
+                </div>
 
 
-                <a href="https://store.trndk.com/services?category=Growth+Services" target="_blank"
-                    rel="noopener noreferrer" class="sub-service-link">
+                <div class="sub-service-item">
                     <div
-                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer">
+                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300">
                         <div class="aspect-[4/3] overflow-hidden relative">
                             <img src="images/Rapid-growth/38.jpg" alt="Instagram Verification"
                                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
@@ -695,25 +608,17 @@
                                     data-ar="توثيق إنستغرام">Instagram Verification</span>
                             </div>
                         </div>
-                        <div class="p-5 flex items-center justify-between">
+                        <div class="p-5">
                             <h3 class="text-lg font-bold text-dark" data-en="Instagram Verification Subscription"
                                 data-ar="اشتراك توثيق إنستغرام">Instagram Verification Subscription</h3>
-                            <span class="store-badge" data-en="Order Now" data-ar="اطلب الآن">
-                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
-                                </svg>
-                                Order Now
-                            </span>
                         </div>
                     </div>
-                </a>
+                </div>
 
 
-                <a href="https://store.trndk.com/services?category=Growth+Services" target="_blank"
-                    rel="noopener noreferrer" class="sub-service-link">
+                <div class="sub-service-item">
                     <div
-                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer">
+                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300">
                         <div class="aspect-[4/3] overflow-hidden relative">
                             <img src="images/Rapid-growth/39.jpg" alt="Facebook Account Recovery"
                                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
@@ -723,25 +628,17 @@
                                     data-ar="استرجاع فيسبوك">Facebook Recovery</span>
                             </div>
                         </div>
-                        <div class="p-5 flex items-center justify-between">
+                        <div class="p-5">
                             <h3 class="text-lg font-bold text-dark" data-en="Facebook Page Account Recovery"
                                 data-ar="استرجاع حساب بيدج فيسبوك">Facebook Page Account Recovery</h3>
-                            <span class="store-badge" data-en="Order Now" data-ar="اطلب الآن">
-                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
-                                </svg>
-                                Order Now
-                            </span>
                         </div>
                     </div>
-                </a>
+                </div>
 
 
-                <a href="https://store.trndk.com/services?category=Growth+Services" target="_blank"
-                    rel="noopener noreferrer" class="sub-service-link">
+                <div class="sub-service-item">
                     <div
-                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer">
+                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300">
                         <div class="aspect-[4/3] overflow-hidden relative">
                             <img src="images/Rapid-growth/40.jpg" alt="Instagram Account Recovery"
                                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
@@ -751,25 +648,17 @@
                                     data-ar="استرجاع إنستغرام">Instagram Recovery</span>
                             </div>
                         </div>
-                        <div class="p-5 flex items-center justify-between">
+                        <div class="p-5">
                             <h3 class="text-lg font-bold text-dark" data-en="Instagram Account Recovery"
                                 data-ar="استرجاع حساب إنستغرام">Instagram Account Recovery</h3>
-                            <span class="store-badge" data-en="Order Now" data-ar="اطلب الآن">
-                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
-                                </svg>
-                                Order Now
-                            </span>
                         </div>
                     </div>
-                </a>
+                </div>
 
 
-                <a href="https://store.trndk.com/services?category=Growth+Services" target="_blank"
-                    rel="noopener noreferrer" class="sub-service-link">
+                <div class="sub-service-item">
                     <div
-                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer">
+                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300">
                         <div class="aspect-[4/3] overflow-hidden relative">
                             <img src="images/Rapid-growth/41.jpg" alt="TikTok Account Recovery"
                                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
@@ -779,19 +668,12 @@
                                     data-ar="استرجاع تيك توك">TikTok Recovery</span>
                             </div>
                         </div>
-                        <div class="p-5 flex items-center justify-between">
+                        <div class="p-5">
                             <h3 class="text-lg font-bold text-dark" data-en="TikTok Account Recovery"
                                 data-ar="استرجاع حساب تيك توك">TikTok Account Recovery</h3>
-                            <span class="store-badge" data-en="Order Now" data-ar="اطلب الآن">
-                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
-                                </svg>
-                                Order Now
-                            </span>
                         </div>
                     </div>
-                </a>
+                </div>
             </div>
         </div>
     </section>

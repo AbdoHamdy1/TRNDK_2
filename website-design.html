@@ -179,53 +179,12 @@
         }
 
 
-        .sub-service-link {
+        .sub-service-item {
             display: flex;
             flex-direction: column;
             height: 100%;
-            text-decoration: none;
-            color: inherit;
             border-radius: 1rem;
         }
-
-        .sub-service-link:hover,
-        .sub-service-link:focus {
-            text-decoration: none;
-            color: inherit;
-            outline: none;
-        }
-
-
-        .store-badge {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            background: #D93438;
-            color: white;
-            padding: 10px 24px;
-            border-radius: 25px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            letter-spacing: 0.02em;
-            min-height: 42px;
-            white-space: nowrap;
-            transition: background 0.25s ease, box-shadow 0.25s ease;
-            box-shadow: 0 2px 8px rgba(217, 52, 56, 0.2);
-            flex-shrink: 0;
-        }
-
-        .store-badge svg {
-            width: 15px;
-            height: 15px;
-            flex-shrink: 0;
-        }
-
-        .sub-service-card:hover .store-badge {
-            background: #b92d30;
-            box-shadow: 0 4px 14px rgba(217, 52, 56, 0.3);
-        }
-
 
         :root {
             --brand-dark-bg: #1a1a1a;
@@ -288,11 +247,6 @@
                 opacity: 0.5;
             }
 
-            .store-badge {
-                padding: 8px 18px;
-                font-size: 0.8rem;
-                min-height: 38px;
-            }
         }
 
 
@@ -532,10 +486,9 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
 
 
-                <a href="https://store.trndk.com/services?category=Website+Design" target="_blank"
-                    rel="noopener noreferrer" class="sub-service-link">
+                <div class="sub-service-item">
                     <div
-                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer">
+                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300">
                         <div class="aspect-[4/3] overflow-hidden relative">
                             <img src="images/Website-Design/11.jpg" alt="Professional E-commerce Store Design"
                                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
@@ -545,25 +498,17 @@
                                     data-ar="متجر إلكتروني">E-commerce Store</span>
                             </div>
                         </div>
-                        <div class="p-5 flex items-center justify-between">
+                        <div class="p-5">
                             <h3 class="text-lg font-bold text-dark" data-en="Professional E-commerce Store Design"
                                 data-ar="تصميم متجر إلكتروني احترافي">Professional E-commerce Store Design</h3>
-                            <span class="store-badge" data-en="Order Now" data-ar="اطلب الآن">
-                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
-                                </svg>
-                                Order Now
-                            </span>
                         </div>
                     </div>
-                </a>
+                </div>
 
 
-                <a href="https://store.trndk.com/services?category=Website+Design" target="_blank"
-                    rel="noopener noreferrer" class="sub-service-link">
+                <div class="sub-service-item">
                     <div
-                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer">
+                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300">
                         <div class="aspect-[4/3] overflow-hidden relative">
                             <img src="images/Website-Design/12.jpg" alt="Corporate Website Design"
                                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
@@ -573,26 +518,18 @@
                                     data-ar="موقع تعريفي">Corporate Website</span>
                             </div>
                         </div>
-                        <div class="p-5 flex items-center justify-between">
+                        <div class="p-5">
                             <h3 class="text-lg font-bold text-dark" data-en="Corporate / Business Website Design"
                                 data-ar="تصميم ويب سايت تعريفي (للشركات / المشاريع)">Corporate / Business Website
                                 Design</h3>
-                            <span class="store-badge" data-en="Order Now" data-ar="اطلب الآن">
-                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
-                                </svg>
-                                Order Now
-                            </span>
                         </div>
                     </div>
-                </a>
+                </div>
 
 
-                <a href="https://store.trndk.com/services?category=Website+Design" target="_blank"
-                    rel="noopener noreferrer" class="sub-service-link">
+                <div class="sub-service-item">
                     <div
-                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer">
+                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300">
                         <div class="aspect-[4/3] overflow-hidden relative">
                             <img src="images/Website-Design/13.jpg" alt="Landing Page Design"
                                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
@@ -602,24 +539,16 @@
                                     data-ar="صفحة هبوط">Landing Page</span>
                             </div>
                         </div>
-                        <div class="p-5 flex items-center justify-between">
+                        <div class="p-5">
                             <h3 class="text-lg font-bold text-dark" data-en="Landing Page Design &amp; Setup"
                                 data-ar="تصميم وإعداد صفحات الهبوط (Landing Page)">Landing Page Design &amp; Setup</h3>
-                            <span class="store-badge" data-en="Order Now" data-ar="اطلب الآن">
-                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
-                                </svg>
-                                Order Now
-                            </span>
                         </div>
                     </div>
-                </a>
+                </div>
 
-                <a href="https://store.trndk.com/services?category=Website+Design" target="_blank"
-                    rel="noopener noreferrer" class="sub-service-link">
+                <div class="sub-service-item">
                     <div
-                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer">
+                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300">
                         <div class="aspect-[4/3] overflow-hidden relative">
                             <img src="images/Website-Design/14.jpg" alt="Domain Registration"
                                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
@@ -629,21 +558,14 @@
                                     data-ar="نطاق / دومين">Domain Setup</span>
                             </div>
                         </div>
-                        <div class="p-5 flex items-center justify-between">
+                        <div class="p-5">
                             <h3 class="text-lg font-bold text-dark"
                                 data-en="Domain Registration &amp; Website Connection"
                                 data-ar="إنشاء نطاق / دومين وربطه في موقعك">Domain Registration &amp; Website Connection
                             </h3>
-                            <span class="store-badge" data-en="Order Now" data-ar="اطلب الآن">
-                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
-                                </svg>
-                                Order Now
-                            </span>
                         </div>
                     </div>
-                </a>
+                </div>
 
             </div>
         </div>

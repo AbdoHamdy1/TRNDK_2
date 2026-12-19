@@ -5,6 +5,7 @@ import { servicesManager } from './modules/services.js';
 import { portfolioManager } from './modules/portfolio.js';
 import { aboutManager } from './modules/about.js';
 import { faqManager } from './modules/faq.js';
+import { motionManager } from './modules/motion.js';
 import { initPortfolioGallery } from './portfolio-gallery.js';
 
 function bootstrap() {
@@ -16,6 +17,7 @@ function bootstrap() {
   initPortfolioGallery();
   aboutManager.init();
   faqManager.init();
+  motionManager.init();
 }
 
 if (document.readyState === 'loading') {
