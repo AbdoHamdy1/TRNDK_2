@@ -6,11 +6,12 @@
  * - Keyboard accessible tab navigation (Arrow keys, Home, End)
  * - Initial 6-card display with View All / Show Less toggle for >6 items
  * - External category store link with target="_blank" rel="noopener noreferrer"
- * - Service selection capture via 'trndk:quote-request' custom event and lightweight toast
+ * - Service selection capture and a prefilled quote email
  * - Instant language synchronization with zero scroll jump
  */
 
 import { categories, services } from '../data/services-data.js';
+import { languageManager } from './language.js';
 
 class ServicesManager {
   constructor() {
@@ -19,8 +20,7 @@ class ServicesManager {
     this.gridContainer = null;
     this.categoryInfoContainer = null;
     this.expansionContainer = null;
-    this.toastContainer = null;
-    this.toastTimeout = null;
+    this.selectedService = null;
 
     this.activeCategoryId = 'creative-design';
     this.isExpanded = false;
@@ -36,16 +36,19 @@ class ServicesManager {
     this.gridContainer = document.getElementById('servicesGrid');
     this.categoryInfoContainer = document.getElementById('categoryInfo');
     this.expansionContainer = document.getElementById('servicesExpansion');
-    this.toastContainer = document.getElementById('serviceToast');
+    this.quoteEmail = document.getElementById('quoteEmail');
+    this.quoteServiceName = document.getElementById('quoteServiceName');
 
     this.bindEvents();
     this.render();
+    this.renderQuote();
   }
 
   setLanguage(lang) {
     if (this.currentLang === lang) return;
     this.currentLang = lang;
     this.render();
+    this.renderQuote();
   }
 
   bindEvents() {
@@ -60,8 +63,7 @@ class ServicesManager {
     if (this.gridContainer) {
       this.gridContainer.addEventListener('click', (e) => {
         const quoteBtn = e.target.closest('[data-action="quote"]');
-        if (quoteBtn) {
-          e.preventDefault();
+        if (quoteBtn && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
           const serviceId = quoteBtn.getAttribute('data-service-id');
           this.handleQuoteRequest(serviceId);
         }
@@ -97,7 +99,6 @@ class ServicesManager {
         const targetTab = tabs[newIndex];
         const newCatId = targetTab.getAttribute('data-category-id');
         this.selectCategory(newCatId, true);
-        targetTab.focus();
       });
     }
   }
@@ -107,9 +108,11 @@ class ServicesManager {
       if (shouldScroll) this.scrollActiveTabIntoView();
       return;
     }
+    const focusWasInTabs = this.tabsContainer?.contains(document.activeElement);
     this.activeCategoryId = categoryId;
     this.isExpanded = false; // Reset expansion state on category change
     this.render();
+    if (focusWasInTabs) this.tabsContainer.querySelector('[aria-selected="true"]')?.focus({ preventScroll: true });
     if (shouldScroll) {
       this.scrollActiveTabIntoView();
     }
@@ -131,6 +134,7 @@ class ServicesManager {
     this.isExpanded = !this.isExpanded;
     this.renderGrid();
     this.renderExpansionButton();
+    this.expansionContainer?.querySelector('button')?.focus({ preventScroll: this.isExpanded });
   }
 
   handleQuoteRequest(serviceId) {
@@ -154,45 +158,20 @@ class ServicesManager {
       window.__TRNDK__.selectedService = eventDetail;
     }
 
-    // 3. Show polite informative toast
-    this.showToast(service);
+    this.selectedService = service;
+    this.renderQuote();
   }
 
-  showToast(service) {
-    if (!this.toastContainer) return;
+  renderQuote() {
+    if (!this.quoteEmail || !this.quoteServiceName) return;
 
-    const isAr = this.currentLang === 'ar';
-    const title = isAr ? 'تم اختيار الخدمة بنجاح' : 'Service Selected';
-    const serviceName = isAr ? service.titleAr : service.titleEn;
-    const msg = isAr
-      ? `تم تحديد "${serviceName}". نموذج طلب عرض السعر سيكون متاحاً في المرحلة القادمة.`
-      : `"${serviceName}" has been selected. The quotation form will be available in the upcoming phase.`;
-
-    this.toastContainer.innerHTML = `
-      <div class="flex items-start gap-3 p-4 rounded-2xl bg-[#1A1C20] border border-primary/30 text-white shadow-2xl max-w-md w-full animate-fade-in backdrop-blur-md">
-        <div class="w-8 h-8 rounded-full bg-primary/20 text-primary flex items-center justify-center flex-shrink-0 mt-0.5">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-          </svg>
-        </div>
-        <div class="flex-1">
-          <p class="text-sm font-bold text-white mb-0.5">${title}</p>
-          <p class="text-xs text-slate-300 leading-relaxed">${msg}</p>
-        </div>
-        <button type="button" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-white/5 transition-colors focus:outline-none" aria-label="Close notification" onclick="document.getElementById('serviceToast').classList.add('hidden')">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
-        </button>
-      </div>
-    `;
-
-    this.toastContainer.classList.remove('hidden');
-
-    if (this.toastTimeout) clearTimeout(this.toastTimeout);
-    this.toastTimeout = setTimeout(() => {
-      if (this.toastContainer) {
-        this.toastContainer.classList.add('hidden');
-      }
-    }, 4500);
+    const service = this.selectedService;
+    const name = (this.currentLang === 'ar' ? service?.titleAr : service?.titleEn) || '';
+    const subject = languageManager.getTranslation('contact.quoteSubject', this.currentLang);
+    const address = this.quoteEmail.href.split('?')[0];
+    this.quoteEmail.href = address + '?subject=' + encodeURIComponent(name ? `${subject} - ${name}` : subject);
+    this.quoteServiceName.textContent = name;
+    this.quoteServiceName.hidden = !name;
   }
 
   render() {
@@ -277,6 +256,7 @@ class ServicesManager {
 
   renderGrid() {
     if (!this.gridContainer) return;
+    this.gridContainer.setAttribute('aria-labelledby', 'tab-' + this.activeCategoryId);
 
     const catServices = services.filter(s => s.categoryId === this.activeCategoryId);
     const visibleServices = (catServices.length > 6 && !this.isExpanded)
@@ -316,9 +296,9 @@ class ServicesManager {
 
             <!-- Card Actions -->
             <div class="flex flex-col gap-2.5 mt-auto pt-4 border-t border-white/5">
-              <!-- Primary: Request Quote Hook -->
-              <button
-                type="button"
+              <!-- Primary: Request Quote -->
+              <a
+                href="#quote"
                 data-action="quote"
                 data-service-id="${service.id}"
                 class="w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-primary hover:bg-[#B8282C] text-white shadow-md shadow-primary/20 hover:shadow-primary/30 transition-all duration-200 flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-primary/50 cursor-pointer"
@@ -327,7 +307,7 @@ class ServicesManager {
                 <svg class="w-3.5 h-3.5 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>
-              </button>
+              </a>
 
               <!-- Secondary: View in Store Category Link -->
               <a
@@ -370,6 +350,8 @@ class ServicesManager {
       <button
         type="button"
         id="toggleServicesExpansion"
+        aria-controls="servicesGrid"
+        aria-expanded="${this.isExpanded}"
         class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full text-sm font-semibold bg-white/5 hover:bg-white/10 text-white border border-white/15 transition-all duration-200 hover:border-white/30 focus:outline-none focus:ring-2 focus:ring-primary/50 cursor-pointer shadow-lg"
       >
         <span>${label}</span>

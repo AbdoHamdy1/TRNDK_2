@@ -1,17 +1,23 @@
-/**
- * TRNDK Trusted Clients Module (Phase 3)
- * Modular client logo strip.
- * Strict Rule: Only renders when authentic, approved client logos are supplied.
- * Stays hidden when no logos are available (pending client approval & assets).
- */
+import { clientLogosInventory } from '../data/portfolio-assets-data.js';
+
+const logoUrls = import.meta.glob('/assets/clients/client-*.svg', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
+
+const approvedLogos = clientLogosInventory.map(({ id, svg }) => ({
+  id,
+  src: logoUrls['/' + svg],
+}));
 
 class TrustedClientsManager {
   constructor() {
     this.container = null;
-    this.logos = []; // Pending approved client assets
+    this.logos = [];
   }
 
-  init(logos = []) {
+  init(logos = approvedLogos) {
     this.logos = logos;
     this.container = document.getElementById('trustedClients');
     if (!this.container) return;
@@ -29,15 +35,27 @@ class TrustedClientsManager {
     if (!this.container || this.logos.length === 0) return;
 
     this.container.classList.remove('hidden');
-    // Future approved logo track rendering logic
     const track = this.container.querySelector('.clients-track');
-    if (track) {
-      track.innerHTML = this.logos.map(logo => `
-        <div class="flex items-center justify-center p-4 grayscale hover:grayscale-0 opacity-70 hover:opacity-100 transition-all duration-300">
-          <img src="${logo.src}" alt="${logo.name}" class="h-8 md:h-10 w-auto object-contain max-w-[140px]" loading="lazy" />
-        </div>
-      `).join('');
-    }
+    if (!track) return;
+
+    const tiles = this.logos.map(logo => {
+      const tile = document.createElement('div');
+      // This approved logo has white artwork and needs a dark surface.
+      const surface = logo.id === 'client-06' ? 'bg-slate-800' : 'bg-slate-100';
+      tile.classList.add('aspect-square', 'overflow-hidden', 'rounded-xl', surface);
+
+      const image = document.createElement('img');
+      image.src = logo.src;
+      image.alt = logo.name || '';
+      image.width = 1080;
+      image.height = 1080;
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      image.className = 'h-full w-full object-contain';
+      tile.append(image);
+      return tile;
+    });
+    track.replaceChildren(...tiles);
   }
 
   setLogos(logos) {

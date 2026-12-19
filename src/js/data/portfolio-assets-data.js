@@ -139,60 +139,60 @@ export const resultsImagesInventory = [
 ];
 export const portfolioProjectsInventory = [
   {
-    "id": "متجر بتيل العربية",
+    "id": "bateel-arabia",
+    "titleAr": "متجر بتيل العربية",
+    "titleEn": "Bateel Arabia",
     "file": "assets/portfolio/pdfs/متجر بتيل العربية.pdf",
-    "cover": "assets/portfolio/covers/Catalog_Cover.pdf",
+    "cover": "assets/portfolio/covers/bateel-arabia.webp",
     "size": 8873246,
     "hash": "1e582e2782335131aa8fd833248da92ec587217604d5b95af706fe2b4150c1ce"
   },
   {
-    "id": "Cover",
-    "file": "assets/portfolio/pdfs/JOPAL_Cover.pdf",
-    "cover": "assets/portfolio/covers/Catalog_Cover.pdf",
-    "size": 425585,
-    "hash": "e0c0b65988bae9583829fa29450bce77f3a002330c74bf70f3e99090d9d67f9a"
-  },
-  {
-    "id": "JOPAL® Professional Product Catalogue  - 2026 Edition",
+    "id": "jopal",
+    "titleAr": "كتالوج منتجات جوبال الاحترافية",
+    "titleEn": "JOPAL Professional Product Catalogue",
     "file": "assets/portfolio/pdfs/JOPAL® Professional Product Catalogue  - 2026 Edition.pdf",
-    "cover": "assets/portfolio/covers/Catalog_Cover.pdf",
+    "cover": "assets/portfolio/covers/jopal.webp",
+    "coverPdf": "assets/portfolio/pdfs/JOPAL_Cover.pdf",
     "size": 11136383,
     "hash": "8b31053fdcbecb490f9a5b55bb1b201be1f722873b4b77e500cffebd6d3cab86"
   },
   {
-    "id": "مستكة - دليل الهوية البصرية",
+    "id": "mistika",
+    "titleAr": "الهوية البصرية لمستكة",
+    "titleEn": "Mistika Visual Identity",
     "file": "assets/portfolio/pdfs/مستكة - دليل الهوية البصرية.pdf",
-    "cover": "assets/portfolio/covers/Catalog_Cover.pdf",
+    "cover": "assets/portfolio/covers/mistika.webp",
     "size": 12359513,
     "hash": "c3ca16f725430577fb4fbf372d342876a10828aa29ac460f9c436c081b31ffae"
   },
   {
-    "id": "Spartq Store",
+    "id": "spartq",
+    "titleAr": "متجر سبارتك",
+    "titleEn": "Spartq Store",
     "file": "assets/portfolio/pdfs/Spartq Store.pdf",
-    "cover": "assets/portfolio/covers/Catalog_Cover.pdf",
+    "cover": "assets/portfolio/covers/spartq.webp",
     "size": 7786368,
     "hash": "325452cdb61621b17237fc4d48a7c054f77a4f70b3717a5f304f8aa56bbbe78a"
   },
   {
-    "id": "Third Energy - Salla",
+    "id": "third-energy-salla",
+    "titleAr": "متجر الطاقة الثالثة على سلة",
+    "titleEn": "Third Energy Salla",
     "file": "assets/portfolio/pdfs/Third Energy - Salla.pdf",
-    "cover": "assets/portfolio/covers/Catalog_Cover.pdf",
+    "cover": "assets/portfolio/covers/third-energy-salla.webp",
     "size": 11368784,
     "hash": "8326689f9a89637e636314aafc0f1bcbe1a6b5e5dd4113f5b5cbf55992faacae"
   },
   {
-    "id": "3E Professional Catalog 2026 ",
+    "id": "3e-catalog",
+    "titleAr": "كتالوج 3E الاحترافي 2026",
+    "titleEn": "3E Professional Catalog 2026",
     "file": "assets/portfolio/pdfs/3E Professional Catalog 2026 .pdf",
-    "cover": "assets/portfolio/covers/Catalog_Cover.pdf",
+    "cover": "assets/portfolio/covers/3e-catalog.webp",
+    "coverPdf": "assets/portfolio/covers/Catalog_Cover.pdf",
     "size": 50247861,
     "hash": "2a1b8380f3292747824f8893522535888120d29bad418b96a81b6a57d095966d"
-  },
-  {
-    "id": "Cover",
-    "file": "assets/portfolio/pdfs/JOPAL_Cover.pdf",
-    "cover": "assets/portfolio/covers/Catalog_Cover.pdf",
-    "size": 4569596,
-    "hash": "d456a83e20073c8d43d2bfe2686ed83a6b437a26ce10328542880d4da5c66556"
   }
 ];
 export const duplicateFilesInventory = [

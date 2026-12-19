@@ -5,16 +5,28 @@
  */
 
 export const translations = {
+  page: {
+    title: {
+      ar: 'TRNDK | ترندك - الشريك الاستشاري والتقني',
+      en: 'TRNDK | Your Creative and Technology Partner'
+    },
+    description: {
+      ar: 'ترندك - منظومتك التقنية والإبداعية المتكاملة لبناء الهوية الرقمية، تطوير المواقع والمتاجر، وتسريع نمو الأعمال.',
+      en: 'TRNDK brings together brand identity design, website and e-commerce development, and growth services.'
+    }
+  },
   nav: {
+    mainAria: { ar: 'التنقل الرئيسي', en: 'Main Navigation' },
     home: { ar: 'الرئيسية', en: 'Home' },
-    about: { ar: 'من نحن', en: 'About' },
+    about: { ar: 'من نحن', en: 'About Us' },
     services: { ar: 'خدماتنا', en: 'Services' },
     portfolio: { ar: 'أعمالنا', en: 'Portfolio' },
-    contact: { ar: 'تواصل معنا', en: 'Contact' },
+    contact: { ar: 'تواصل معنا', en: 'Contact Us' },
     quoteCta: { ar: 'اطلب عرض سعر', en: 'Request a Quote' },
     langToggle: { ar: 'EN', en: 'عربي' },
     langAria: { ar: 'تغيير اللغة إلى الإنجليزية', en: 'Switch language to Arabic' },
     menuAria: { ar: 'فتح القائمة الرئيسية', en: 'Open main navigation menu' },
+    drawerAria: { ar: 'القائمة الرئيسية', en: 'Navigation Menu' },
     closeMenuAria: { ar: 'إغلاق القائمة الرئيسية', en: 'Close main navigation menu' },
   },
   hero: {
@@ -29,6 +41,7 @@ export const translations = {
     tagDesign: { ar: 'التصميم الإبداعي', en: 'Creative Design' },
     tagTech: { ar: 'تطوير المواقع والمتاجر', en: 'Web & Store Development' },
     tagGrowth: { ar: 'حلول النمو والتسويق', en: 'Growth & Business Solutions' },
+    visualAria: { ar: 'مجالات ترندك المتكاملة: التصميم والتقنية والنمو', en: 'TRNDK Integrated Disciplines: Design, Technology, Growth' },
     visualDesign: { ar: 'التصميم', en: 'Design' },
     visualTech: { ar: 'التقنية', en: 'Technology' },
     visualGrowth: { ar: 'النمو', en: 'Growth' },
@@ -36,12 +49,24 @@ export const translations = {
     visualCenterSub: { ar: 'منظومة متكاملة', en: 'Integrated Ecosystem' },
   },
   clients: {
-    badge: { ar: 'شركاء النجاح', en: 'Trusted Partners' },
-    title: { ar: 'عملاؤنا الموثوقون', en: 'Trusted by Industry Leaders' },
-    desc: {
-      ar: 'فخورون بالتعاون مع علامات تجارية طموحة في رحلة نموها وتحقيق أهدافها.',
-      en: 'Proud to collaborate with ambitious brands on their growth journeys.'
-    }
+    title: { ar: 'عملاؤنا', en: 'Our Clients' },
+  },
+  gallery: {
+    title: { ar: 'معرض الأعمال', en: 'Portfolio Gallery' },
+    backToGallery: { ar: 'العودة إلى المعرض', en: 'Back to gallery' },
+    page: { ar: 'الصفحة', en: 'Page' },
+    previous: { ar: 'الصفحة السابقة', en: 'Previous page' },
+    next: { ar: 'الصفحة التالية', en: 'Next page' },
+    zoomOut: { ar: 'تصغير', en: 'Zoom out' },
+    zoomIn: { ar: 'تكبير', en: 'Zoom in' },
+    zoom: { ar: 'نسبة التكبير', en: 'Zoom level' },
+    fitPage: { ar: 'عرض الصفحة كاملة', en: 'Fit page' },
+    fitWidth: { ar: 'ملاءمة العرض', en: 'Fit width' },
+    fullscreen: { ar: 'ملء الشاشة', en: 'Enter fullscreen' },
+    exitFullscreen: { ar: 'الخروج من ملء الشاشة', en: 'Exit fullscreen' },
+    loading: { ar: 'جارٍ تحميل الملف…', en: 'Loading PDF…' },
+    loadError: { ar: 'تعذّر عرض الملف.', en: 'The PDF could not be displayed.' },
+    openPdf: { ar: 'فتح ملف PDF', en: 'Open PDF' },
   },
   services: {
     badge: { ar: 'منظومة الخدمات', en: 'Service Ecosystem' },
@@ -163,8 +188,8 @@ export const translations = {
       en: 'How can I contact TRNDK?'
     },
     a5: {
-      ar: 'يمكنك التواصل معنا عبر نموذج طلب عرض السعر في الموقع، أو من خلال قنوات التواصل المباشرة المتاحة للاستفسار وبدء مناقشة مشروعك.',
-      en: 'You can reach us through the quote request form on the website or via available direct communication channels to discuss your project.'
+      ar: 'يمكنك التواصل معنا عبر البريد الإلكتروني أو تيليجرام لمناقشة مشروعك وطلب عرض سعر.',
+      en: 'Contact us by email or Telegram to discuss your project and request a quote.'
     }
   },
   contact: {
@@ -183,12 +208,14 @@ export const translations = {
     telegramAction: { ar: 'بدء محادثة تيليجرام', en: 'Open Telegram' },
     quoteNoticeBadge: { ar: 'طلب عرض سعر', en: 'Quotation Request' },
     quoteNoticeText: {
-      ar: 'نموذج التسعير المخصص قيد المراجعة والاعتماد. في الوقت الحالي، نرحب باستقبال متطلبات مشروعك مباشرة عبر البريد الإلكتروني أو تيليجرام لمناقشتها فوراً.',
-      en: 'The custom quotation form is currently pending client review and approval. In the meantime, you are welcome to send your project requirements directly via email or Telegram.'
+      ar: 'لطلب عرض سعر، أرسل متطلبات مشروعك عبر البريد الإلكتروني أو تيليجرام.',
+      en: 'To request a quote, send your project requirements by email or Telegram.'
     },
+    quoteSubject: { ar: 'طلب عرض سعر من موقع ترندك', en: 'Quote request from the TRNDK website' },
     socialTitle: { ar: 'قنواتنا الرسمية المعتمدة', en: 'Official Verified Channels' }
   },
   footer: {
+    sectionAria: { ar: 'تذييل الموقع', en: 'Site Footer' },
     tagline: {
       ar: 'منظومتك التقنية والإبداعية المتكاملة لبناء الهوية الرقمية، تطوير المواقع والمتاجر، وتسريع نمو الأعمال.',
       en: 'Your integrated creative and technical ecosystem for digital identity, web development, and business growth.'
@@ -245,6 +272,8 @@ class LanguageManager {
     const isRtl = lang === 'ar';
     document.documentElement.setAttribute('lang', lang);
     document.documentElement.setAttribute('dir', isRtl ? 'rtl' : 'ltr');
+    document.title = translations.page.title[lang];
+    document.querySelector('meta[name="description"]')?.setAttribute('content', translations.page.description[lang]);
 
     // Update body font class
     if (isRtl) {
