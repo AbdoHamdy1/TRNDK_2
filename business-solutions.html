@@ -181,53 +181,12 @@
         }
 
 
-        .sub-service-link {
+        .sub-service-item {
             display: flex;
             flex-direction: column;
             height: 100%;
-            text-decoration: none;
-            color: inherit;
             border-radius: 1rem;
         }
-
-        .sub-service-link:hover,
-        .sub-service-link:focus {
-            text-decoration: none;
-            color: inherit;
-            outline: none;
-        }
-
-
-        .store-badge {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            background: #D93438;
-            color: white;
-            padding: 10px 24px;
-            border-radius: 25px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            letter-spacing: 0.02em;
-            min-height: 42px;
-            white-space: nowrap;
-            transition: background 0.25s ease, box-shadow 0.25s ease;
-            box-shadow: 0 2px 8px rgba(217, 52, 56, 0.2);
-            flex-shrink: 0;
-        }
-
-        .store-badge svg {
-            width: 15px;
-            height: 15px;
-            flex-shrink: 0;
-        }
-
-        .sub-service-card:hover .store-badge {
-            background: #b92d30;
-            box-shadow: 0 4px 14px rgba(217, 52, 56, 0.3);
-        }
-
 
         :root {
             --brand-dark-bg: #1a1a1a;
@@ -290,11 +249,6 @@
                 opacity: 0.5;
             }
 
-            .store-badge {
-                padding: 8px 18px;
-                font-size: 0.8rem;
-                min-height: 38px;
-            }
         }
 
 
@@ -534,10 +488,9 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
 
 
-                <a href="https://store.trndk.com/services?category=Business+Solutions" target="_blank"
-                    rel="noopener noreferrer" class="sub-service-link">
+                <div class="sub-service-item">
                     <div
-                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer">
+                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300">
                         <div class="aspect-[4/3] overflow-hidden relative">
                             <img src="images/Business-Solutions/30.jpg" alt="Feasibility Studies"
                                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
@@ -547,27 +500,19 @@
                                     data-ar="دراسة جدوى">Feasibility Studies</span>
                             </div>
                         </div>
-                        <div class="p-5 flex items-center justify-between">
+                        <div class="p-5">
                             <h3 class="text-lg font-bold text-dark"
                                 data-en="Feasibility Studies (Projects – E-commerce)"
                                 data-ar="دراسة جدوى (مشاريع – متاجر)">Feasibility Studies (Projects –
                                 E-commerce)</h3>
-                            <span class="store-badge" data-en="Order Now" data-ar="اطلب الآن">
-                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
-                                </svg>
-                                Order Now
-                            </span>
                         </div>
                     </div>
-                </a>
+                </div>
 
 
-                <a href="https://store.trndk.com/services?category=Business+Solutions" target="_blank"
-                    rel="noopener noreferrer" class="sub-service-link">
+                <div class="sub-service-item">
                     <div
-                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer">
+                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300">
                         <div class="aspect-[4/3] overflow-hidden relative">
                             <img src="images/Business-Solutions/26.jpg" alt="Script Writing"
                                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
@@ -577,26 +522,18 @@
                                     data-ar="كتابة اسكربتات">Script Writing</span>
                             </div>
                         </div>
-                        <div class="p-5 flex items-center justify-between">
+                        <div class="p-5">
                             <h3 class="text-lg font-bold text-dark" data-en="Script Writing" data-ar="كتابة اسكربتات">
                                 Script
                                 Writing</h3>
-                            <span class="store-badge" data-en="Order Now" data-ar="اطلب الآن">
-                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
-                                </svg>
-                                Order Now
-                            </span>
                         </div>
                     </div>
-                </a>
+                </div>
 
 
-                <a href="https://store.trndk.com/services?category=Business+Solutions" target="_blank"
-                    rel="noopener noreferrer" class="sub-service-link">
+                <div class="sub-service-item">
                     <div
-                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer">
+                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300">
                         <div class="aspect-[4/3] overflow-hidden relative">
                             <img src="images/Business-Solutions/27.jpg" alt="Full Course Creation"
                                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
@@ -606,25 +543,17 @@
                                     data-ar="كتابة كورس">Course Creation</span>
                             </div>
                         </div>
-                        <div class="p-5 flex items-center justify-between">
+                        <div class="p-5">
                             <h3 class="text-lg font-bold text-dark" data-en="Full Course Creation (All Fields)"
                                 data-ar="كتابة كورس كامل لجميع المجالات">Full Course Creation (All Fields)</h3>
-                            <span class="store-badge" data-en="Order Now" data-ar="اطلب الآن">
-                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
-                                </svg>
-                                Order Now
-                            </span>
                         </div>
                     </div>
-                </a>
+                </div>
 
 
-                <a href="https://store.trndk.com/services?category=Business+Solutions" target="_blank"
-                    rel="noopener noreferrer" class="sub-service-link">
+                <div class="sub-service-item">
                     <div
-                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer">
+                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300">
                         <div class="aspect-[4/3] overflow-hidden relative">
                             <img src="images/Business-Solutions/16.jpg" alt="Google Ads Account Setup"
                                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
@@ -634,25 +563,17 @@
                                     data-ar="حساب إعلاني">Google Ads</span>
                             </div>
                         </div>
-                        <div class="p-5 flex items-center justify-between">
+                        <div class="p-5">
                             <h3 class="text-lg font-bold text-dark" data-en="Google Ads Account Setup"
                                 data-ar="خدمة إنشاء حساب إعلاني Google Ads">Google Ads Account Setup</h3>
-                            <span class="store-badge" data-en="Order Now" data-ar="اطلب الآن">
-                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
-                                </svg>
-                                Order Now
-                            </span>
                         </div>
                     </div>
-                </a>
+                </div>
 
 
-                <a href="https://store.trndk.com/services?category=Business+Solutions" target="_blank"
-                    rel="noopener noreferrer" class="sub-service-link">
+                <div class="sub-service-item">
                     <div
-                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer">
+                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300">
                         <div class="aspect-[4/3] overflow-hidden relative">
                             <img src="images/Business-Solutions/17.jpg" alt="Google Reviews Services"
                                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
@@ -662,25 +583,17 @@
                                     data-ar="تقييمات جوجل">Google Reviews</span>
                             </div>
                         </div>
-                        <div class="p-5 flex items-center justify-between">
+                        <div class="p-5">
                             <h3 class="text-lg font-bold text-dark" data-en="Google Reviews Services"
                                 data-ar="تقييمات جوجل">Google Reviews Services</h3>
-                            <span class="store-badge" data-en="Order Now" data-ar="اطلب الآن">
-                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
-                                </svg>
-                                Order Now
-                            </span>
                         </div>
                     </div>
-                </a>
+                </div>
 
 
-                <a href="https://store.trndk.com/services?category=Business+Solutions" target="_blank"
-                    rel="noopener noreferrer" class="sub-service-link">
+                <div class="sub-service-item">
                     <div
-                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer">
+                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300">
                         <div class="aspect-[4/3] overflow-hidden relative">
                             <img src="images/Business-Solutions/18.jpg" alt="Unified Link Creation Service"
                                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
@@ -690,25 +603,17 @@
                                     data-ar="رابط موحد">Unified Link</span>
                             </div>
                         </div>
-                        <div class="p-5 flex items-center justify-between">
+                        <div class="p-5">
                             <h3 class="text-lg font-bold text-dark" data-en="Unified Link Creation Service"
                                 data-ar="خدمة إنشاء رابط موحد لجميع الروابط">Unified Link Creation Service</h3>
-                            <span class="store-badge" data-en="Order Now" data-ar="اطلب الآن">
-                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
-                                </svg>
-                                Order Now
-                            </span>
                         </div>
                     </div>
-                </a>
+                </div>
 
 
-                <a href="https://store.trndk.com/services?category=Business+Solutions" target="_blank"
-                    rel="noopener noreferrer" class="sub-service-link">
+                <div class="sub-service-item">
                     <div
-                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer">
+                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300">
                         <div class="aspect-[4/3] overflow-hidden relative">
                             <img src="images/Business-Solutions/19.jpg" alt="Business Name Research"
                                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
@@ -718,25 +623,17 @@
                                     data-ar="اسم مشروعك">Name Research</span>
                             </div>
                         </div>
-                        <div class="p-5 flex items-center justify-between">
+                        <div class="p-5">
                             <h3 class="text-lg font-bold text-dark" data-en="Business Name Research &amp; Branding"
                                 data-ar="البحث عن اسم لمشروعك">Business Name Research &amp; Branding</h3>
-                            <span class="store-badge" data-en="Order Now" data-ar="اطلب الآن">
-                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
-                                </svg>
-                                Order Now
-                            </span>
                         </div>
                     </div>
-                </a>
+                </div>
 
 
-                <a href="https://store.trndk.com/services?category=Business+Solutions" target="_blank"
-                    rel="noopener noreferrer" class="sub-service-link">
+                <div class="sub-service-item">
                     <div
-                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer">
+                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300">
                         <div class="aspect-[4/3] overflow-hidden relative">
                             <img src="images/Business-Solutions/20.jpg" alt="Google Maps Services"
                                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
@@ -746,25 +643,17 @@
                                     data-ar="خرائط قوقل">Google Maps</span>
                             </div>
                         </div>
-                        <div class="p-5 flex items-center justify-between">
+                        <div class="p-5">
                             <h3 class="text-lg font-bold text-dark" data-en="Google Maps Services"
                                 data-ar="خدمات خرائط قوقل (Google Map)">Google Maps Services</h3>
-                            <span class="store-badge" data-en="Order Now" data-ar="اطلب الآن">
-                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
-                                </svg>
-                                Order Now
-                            </span>
                         </div>
                     </div>
-                </a>
+                </div>
 
 
-                <a href="https://store.trndk.com/services?category=Business+Solutions" target="_blank"
-                    rel="noopener noreferrer" class="sub-service-link">
+                <div class="sub-service-item">
                     <div
-                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer">
+                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300">
                         <div class="aspect-[4/3] overflow-hidden relative">
                             <img src="images/Business-Solutions/21.jpg" alt="Google Maps Verification Issue Resolution"
                                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
@@ -775,28 +664,20 @@
                                     Fix</span>
                             </div>
                         </div>
-                        <div class="p-5 flex items-center justify-between">
+                        <div class="p-5">
                             <h3 class="text-lg font-bold text-dark"
                                 data-en="Google Maps &amp; Verification Issue Resolution"
                                 data-ar="حل مشاكل التوثيق ومشاكل جوجل ماب">Google Maps &amp; Verification Issue
                                 Resolution
                             </h3>
-                            <span class="store-badge" data-en="Order Now" data-ar="اطلب الآن">
-                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
-                                </svg>
-                                Order Now
-                            </span>
                         </div>
                     </div>
-                </a>
+                </div>
 
 
-                <a href="https://store.trndk.com/services?category=Business+Solutions" target="_blank"
-                    rel="noopener noreferrer" class="sub-service-link">
+                <div class="sub-service-item">
                     <div
-                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer">
+                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300">
                         <div class="aspect-[4/3] overflow-hidden relative">
                             <img src="images/Business-Solutions/22.jpg" alt="Gmail Account Creation"
                                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
@@ -806,24 +687,16 @@
                                     data-ar="إنشاء Gmail">Gmail Setup</span>
                             </div>
                         </div>
-                        <div class="p-5 flex items-center justify-between">
+                        <div class="p-5">
                             <h3 class="text-lg font-bold text-dark" data-en="Gmail Account Creation"
                                 data-ar="إنشاء حساب Gmail">Gmail Account Creation</h3>
-                            <span class="store-badge" data-en="Order Now" data-ar="اطلب الآن">
-                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
-                                </svg>
-                                Order Now
-                            </span>
                         </div>
                     </div>
-                </a>
+                </div>
 
-                <a href="https://store.trndk.com/services?category=Business+Solutions" target="_blank"
-                    rel="noopener noreferrer" class="sub-service-link">
+                <div class="sub-service-item">
                     <div
-                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer">
+                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300">
                         <div class="aspect-[4/3] overflow-hidden relative">
                             <img src="images/Business-Solutions/23.jpg" alt="Professional Social Media Account Setup"
                                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
@@ -833,25 +706,17 @@
                                     data-ar="حسابات سوشيال ميديا">Social Media Setup</span>
                             </div>
                         </div>
-                        <div class="p-5 flex items-center justify-between">
+                        <div class="p-5">
                             <h3 class="text-lg font-bold text-dark" data-en="Professional Social Media Account Setup"
                                 data-ar="إنشاء حسابات سوشيال ميديا احترافية">Professional Social Media Account Setup
                             </h3>
-                            <span class="store-badge" data-en="Order Now" data-ar="اطلب الآن">
-                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
-                                </svg>
-                                Order Now
-                            </span>
                         </div>
                     </div>
-                </a>
+                </div>
 
-                <a href="https://store.trndk.com/services?category=Business+Solutions" target="_blank"
-                    rel="noopener noreferrer" class="sub-service-link">
+                <div class="sub-service-item">
                     <div
-                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer">
+                        class="sub-service-card bg-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300">
                         <div class="aspect-[4/3] overflow-hidden relative">
                             <img src="images/Business-Solutions/15.jpg" alt="Paid Advertising Campaigns"
                                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
@@ -861,20 +726,13 @@
                                     data-ar="حملات إعلانية">Ad Campaigns</span>
                             </div>
                         </div>
-                        <div class="p-5 flex items-center justify-between">
+                        <div class="p-5">
                             <h3 class="text-lg font-bold text-dark" data-en="Paid Advertising Campaigns"
                                 data-ar="حملات إعلانية على السوشيال ميديا">
                                 Paid Advertising Campaigns</h3>
-                            <span class="store-badge" data-en="Order Now" data-ar="اطلب الآن">
-                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
-                                </svg>
-                                Order Now
-                            </span>
                         </div>
                     </div>
-                </a>
+                </div>
 
             </div>
         </div>

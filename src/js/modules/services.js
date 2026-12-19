@@ -5,7 +5,6 @@
  * - Smooth active tab centering on mobile viewport
  * - Keyboard accessible tab navigation (Arrow keys, Home, End)
  * - Initial 6-card display with View All / Show Less toggle for >6 items
- * - External category store link with target="_blank" rel="noopener noreferrer"
  * - Service selection capture and a prefilled quote email
  * - Instant language synchronization with zero scroll jump
  */
@@ -147,7 +146,6 @@ class ServicesManager {
       categoryId: service.categoryId,
       titleAr: service.titleAr,
       titleEn: service.titleEn,
-      storeUrl: service.storeUrl,
       timestamp: new Date().toISOString()
     };
 
@@ -228,8 +226,6 @@ class ServicesManager {
     const isAr = this.currentLang === 'ar';
     const name = isAr ? cat.nameAr : cat.nameEn;
     const desc = isAr ? cat.descriptionAr : cat.descriptionEn;
-    const storeText = isAr ? 'تصفح القسم في المتجر' : 'Browse Category in Store';
-
     this.categoryInfoContainer.innerHTML = `
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 p-5 sm:p-6 rounded-2xl bg-white/[0.02] border border-white/5 backdrop-blur-sm">
         <div class="max-w-2xl">
@@ -239,17 +235,6 @@ class ServicesManager {
           </h3>
           <p class="text-sm text-slate-300 leading-relaxed">${desc}</p>
         </div>
-        <a
-          href="${cat.storeUrl}"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 hover:bg-white/10 text-white border border-white/10 hover:border-white/20 transition-all flex-shrink-0 focus:outline-none focus:ring-2 focus:ring-primary/50"
-        >
-          <span>${storeText}</span>
-          <svg class="w-3.5 h-3.5 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-          </svg>
-        </a>
       </div>
     `;
   }
@@ -265,8 +250,6 @@ class ServicesManager {
 
     const isAr = this.currentLang === 'ar';
     const quoteText = isAr ? 'طلب عرض سعر' : 'Request a Quote';
-    const storeText = isAr ? 'عرض في المتجر' : 'View in Store';
-
     this.gridContainer.innerHTML = visibleServices.map(service => {
       const title = isAr ? service.titleAr : service.titleEn;
       const desc = isAr ? service.descriptionAr : service.descriptionEn;
@@ -309,18 +292,6 @@ class ServicesManager {
                 </svg>
               </a>
 
-              <!-- Secondary: View in Store Category Link -->
-              <a
-                href="${service.storeUrl}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="w-full py-2 px-4 rounded-xl text-xs font-medium text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-colors flex items-center justify-center gap-1.5 focus:outline-none focus:ring-2 focus:ring-white/30"
-              >
-                <span>${storeText}</span>
-                <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                </svg>
-              </a>
             </div>
 
           </div>

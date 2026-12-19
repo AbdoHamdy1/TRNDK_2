@@ -79,7 +79,6 @@ export const translations = {
     viewAll: { ar: 'عرض جميع الخدمات', en: 'View All Services' },
     showLess: { ar: 'عرض أقل', en: 'Show Less' },
     quoteBtn: { ar: 'طلب عرض سعر', en: 'Request a Quote' },
-    storeBtn: { ar: 'عرض في المتجر', en: 'View in Store' },
   },
   portfolio: {
     badge: { ar: 'معرض الأعمال', en: 'Selected Portfolio' },
