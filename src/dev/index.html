@@ -24,9 +24,8 @@
   </script>
   <!-- Minimal Critical CSS -->
   <style>
-    html,
-    body {
-      background-color: #121316;
+    html {
+      background-color: #08080a;
       color: #ffffff;
     }
   </style>
@@ -34,14 +33,15 @@
   <!-- Application Stylesheets (Render-Blocking) -->
   <link rel="stylesheet" href="/src/css/tailwind.css" />
   <link rel="stylesheet" href="/src/css/main.css" />
+  <link rel="stylesheet" href="/src/css/portfolio-gallery.css" />
 </head>
-<body class="bg-[#121316] text-white min-h-screen selection:bg-primary selection:text-white antialiased font-cairo overflow-x-hidden">
+<body class="text-white min-h-screen selection:bg-primary selection:text-white antialiased font-cairo overflow-x-hidden">
 
   <!-- ========================================================================= -->
   <!-- Global Navigation Bar                                                     -->
   <!-- ========================================================================= -->
   <header class="fixed top-0 left-0 right-0 z-50">
-    <nav id="mainNavbar" class="navbar-default transition-all duration-300" aria-label="Main Navigation">
+    <nav id="mainNavbar" class="navbar-default transition-all duration-300" aria-label="التنقل الرئيسي" data-i18n-aria="nav.mainAria">
       <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 flex items-center justify-between">
         
         <!-- Brand Logo -->
@@ -50,18 +50,21 @@
         </a>
 
         <!-- Desktop Navigation Links -->
-        <div class="hidden lg:flex items-center gap-8 xl:gap-9">
+        <div class="hidden lg:flex items-center gap-5 xl:gap-9">
           <a href="#home" class="nav-anchor nav-link text-sm font-medium text-slate-300 hover:text-white transition-colors py-1 focus:outline-none focus:text-primary">
             <span data-i18n="nav.home">الرئيسية</span>
+          </a>
+          <a href="#trustedClients" class="nav-anchor nav-link text-sm font-medium text-slate-300 hover:text-white transition-colors py-1 focus:outline-none focus:text-primary">
+            <span data-i18n="clients.title">عملاؤنا</span>
           </a>
           <a href="#services" class="nav-anchor nav-link text-sm font-medium text-slate-300 hover:text-white transition-colors py-1 focus:outline-none focus:text-primary">
             <span data-i18n="nav.services">خدماتنا</span>
           </a>
-          <a href="#portfolio" class="nav-anchor nav-link text-sm font-medium text-slate-300 hover:text-white transition-colors py-1 focus:outline-none focus:text-primary">
-            <span data-i18n="nav.portfolio">أعمالنا</span>
-          </a>
           <a href="#about" class="nav-anchor nav-link text-sm font-medium text-slate-300 hover:text-white transition-colors py-1 focus:outline-none focus:text-primary">
             <span data-i18n="nav.about">من نحن</span>
+          </a>
+          <a href="#portfolio-gallery" class="nav-anchor nav-link text-sm font-medium text-slate-300 hover:text-white transition-colors py-1 focus:outline-none focus:text-primary">
+            <span data-i18n="nav.portfolio">أعمالنا</span>
           </a>
           <a href="#contact" class="nav-anchor nav-link text-sm font-medium text-slate-300 hover:text-white transition-colors py-1 focus:outline-none focus:text-primary">
             <span data-i18n="nav.contact">تواصل معنا</span>
@@ -107,7 +110,7 @@
   <!-- ========================================================================= -->
   <div id="mobileNavBackdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300" aria-hidden="true"></div>
 
-  <div id="mobileNavDrawer" class="fixed top-0 bottom-0 z-50 w-full max-w-xs sm:max-w-sm bg-[#1A1C20] border-s border-white/10 shadow-2xl p-6 flex flex-col justify-between transition-all duration-300 ease-in-out opacity-0 pointer-events-none translate-x-full invisible rtl:right-0 ltr:left-auto ltr:right-0" role="dialog" aria-modal="true" aria-label="Navigation Menu">
+  <div id="mobileNavDrawer" class="fixed top-0 bottom-0 end-0 z-50 w-full max-w-xs sm:max-w-sm bg-[#1A1C20] border-s border-white/10 shadow-2xl p-6 flex flex-col justify-between gap-6 overflow-y-auto overscroll-contain transition-[transform,opacity] duration-300 ease-in-out opacity-0 pointer-events-none ltr:translate-x-full rtl:-translate-x-full invisible" role="dialog" aria-modal="true" aria-label="القائمة الرئيسية" data-i18n-aria="nav.drawerAria" inert>
     
     <div>
       <!-- Drawer Header -->
@@ -139,16 +142,20 @@
           <span data-i18n="nav.home">الرئيسية</span>
           <svg class="w-4 h-4 text-slate-500 rtl:rotate-180 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
         </a>
+        <a href="#trustedClients" class="nav-anchor nav-link flex items-center justify-between px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 hover:text-white transition-colors font-medium">
+          <span data-i18n="clients.title">عملاؤنا</span>
+          <svg class="w-4 h-4 text-slate-500 rtl:rotate-180 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+        </a>
         <a href="#services" class="nav-anchor nav-link flex items-center justify-between px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 hover:text-white transition-colors font-medium">
           <span data-i18n="nav.services">خدماتنا</span>
           <svg class="w-4 h-4 text-slate-500 rtl:rotate-180 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
         </a>
-        <a href="#portfolio" class="nav-anchor nav-link flex items-center justify-between px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 hover:text-white transition-colors font-medium">
-          <span data-i18n="nav.portfolio">أعمالنا</span>
-          <svg class="w-4 h-4 text-slate-500 rtl:rotate-180 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
-        </a>
         <a href="#about" class="nav-anchor nav-link flex items-center justify-between px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 hover:text-white transition-colors font-medium">
           <span data-i18n="nav.about">من نحن</span>
+          <svg class="w-4 h-4 text-slate-500 rtl:rotate-180 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+        </a>
+        <a href="#portfolio-gallery" class="nav-anchor nav-link flex items-center justify-between px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 hover:text-white transition-colors font-medium">
+          <span data-i18n="nav.portfolio">أعمالنا</span>
           <svg class="w-4 h-4 text-slate-500 rtl:rotate-180 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
         </a>
         <a href="#contact" class="nav-anchor nav-link flex items-center justify-between px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 hover:text-white transition-colors font-medium">
@@ -181,9 +188,6 @@
     <!-- ======================================================================= -->
     <section id="home" class="relative min-h-[90vh] flex items-center justify-center pt-20 pb-10 sm:pt-24 sm:pb-14 lg:pt-32 lg:pb-24 overflow-hidden">
       
-      <!-- Subtle Ambient Lighting Elements -->
-      <div class="ambient-glow-red top-12 -left-20 rtl:-left-auto rtl:-right-20"></div>
-      <div class="ambient-glow-subtle bottom-10 right-10 rtl:right-auto rtl:left-10"></div>
       <div class="absolute inset-0 bg-[radial-gradient(#ffffff08_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none opacity-40"></div>
 
       <div class="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 w-full z-10">
@@ -220,7 +224,7 @@
               </a>
 
               <!-- Secondary CTA: View Our Work -->
-              <a href="#portfolio" class="nav-anchor w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 sm:px-8 sm:py-4 min-h-[48px] rounded-full text-sm sm:text-base font-medium text-white bg-white/5 hover:bg-white/10 border border-white/15 transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-white/30">
+              <a href="#portfolio-gallery" class="nav-anchor w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 sm:px-8 sm:py-4 min-h-[48px] rounded-full text-sm sm:text-base font-medium text-white bg-white/5 hover:bg-white/10 border border-white/15 transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-white/30">
                 <span data-i18n="hero.secondaryCta">شاهد أعمالنا</span>
               </a>
 
@@ -252,7 +256,7 @@
               <div class="absolute inset-8 rounded-full bg-gradient-to-tr from-primary/10 via-transparent to-[#5A9BD5]/10 filter blur-xl pointer-events-none"></div>
 
               <!-- Interconnected SVG Disciplines Matrix -->
-              <svg class="w-full h-full max-w-[460px]" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TRNDK Integrated Disciplines: Design, Technology, Growth">
+              <svg class="w-full h-full max-w-[460px]" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="مجالات ترندك المتكاملة: التصميم والتقنية والنمو" data-i18n-aria="hero.visualAria">
                 <defs>
                   <!-- Gradients -->
                   <linearGradient id="orbitGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -355,27 +359,19 @@
     </section>
 
     <!-- ======================================================================= -->
-    <!-- Trusted Clients Section (Modular Mount - Hidden until approved logos)    -->
+    <!-- Our Clients Section                                                     -->
     <!-- ======================================================================= -->
-    <section id="trustedClients" class="relative py-12 border-y border-white/5 bg-[#121316]/50 overflow-hidden hidden" aria-label="Trusted Clients">
+    <section id="trustedClients" class="py-12 sm:py-16 hidden" aria-labelledby="clientsTitle">
       <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div class="text-center mb-8">
-          <p class="text-xs uppercase tracking-widest text-slate-400 font-semibold" data-i18n="clients.badge">شركاء النجاح</p>
-        </div>
-        <div class="clients-track flex flex-wrap items-center justify-center gap-8 md:gap-14">
-          <!-- Approved client logos will be rendered here dynamically -->
-        </div>
+        <h2 id="clientsTitle" class="mb-6 sm:mb-8 text-center text-2xl sm:text-3xl lg:text-4xl font-bold" data-i18n="clients.title">عملاؤنا</h2>
+        <div class="clients-track grid grid-cols-4 lg:grid-cols-8 gap-2 sm:gap-3 lg:gap-4"></div>
       </div>
     </section>
 
     <!-- ======================================================================= -->
     <!-- Interactive Services Explorer Section                                   -->
     <!-- ======================================================================= -->
-    <section id="services" class="relative py-20 sm:py-24 lg:py-32 bg-[#121316] overflow-hidden">
-      <!-- Ambient Glow Elements -->
-      <div class="ambient-glow-subtle top-1/4 -right-32 rtl:-right-auto rtl:-left-32"></div>
-      <div class="ambient-glow-red bottom-10 -left-20 rtl:-left-auto rtl:-right-20 opacity-30"></div>
-
+    <section id="services" class="relative py-20 sm:py-24 lg:py-32 overflow-hidden">
       <div class="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 z-10">
         
         <!-- Section Header -->
@@ -395,8 +391,8 @@
         </div>
 
         <!-- Category Navigation Tabs -->
-        <div class="flex items-center justify-start sm:justify-center overflow-x-auto pb-4 mb-8 sm:mb-12 no-scrollbar" role="region" aria-label="Service Categories Navigation">
-          <div id="servicesTabs" class="flex items-center gap-2 sm:gap-3 p-1.5 rounded-full bg-white/[0.03] border border-white/5 backdrop-blur-sm" role="tablist" aria-label="Service Categories" data-i18n-aria="services.tabsAria">
+        <div class="flex items-center overflow-x-auto pb-4 mb-8 sm:mb-12 no-scrollbar">
+          <div id="servicesTabs" class="mx-auto flex shrink-0 items-center gap-2 sm:gap-3 p-1.5 rounded-full bg-white/[0.03] border border-white/5 backdrop-blur-sm" role="tablist" aria-label="Service Categories" data-i18n-aria="services.tabsAria">
             <!-- Dynamically populated category tabs -->
           </div>
         </div>
@@ -407,7 +403,7 @@
         </div>
 
         <!-- Services Cards Grid -->
-        <div id="servicesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch mb-12" role="tabpanel" aria-labelledby="servicesTabs">
+        <div id="servicesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch mb-12" role="tabpanel" aria-labelledby="tab-creative-design" tabindex="0">
           <!-- Dynamically populated service cards -->
         </div>
 
@@ -422,11 +418,7 @@
     <!-- ======================================================================= -->
     <!-- Featured Portfolio Section                                              -->
     <!-- ======================================================================= -->
-    <section id="portfolio" class="relative py-20 sm:py-24 lg:py-32 bg-[#121316]  overflow-hidden">
-      <!-- Ambient Glow Elements -->
-      <div class="ambient-glow-red top-1/3 -right-32 rtl:-right-auto rtl:-left-32 opacity-25"></div>
-      <div class="ambient-glow-subtle bottom-10 left-10 rtl:left-auto rtl:right-10 opacity-30"></div>
-
+    <section id="portfolio" class="relative py-20 sm:py-24 lg:py-32 overflow-hidden">
       <div class="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 z-10">
         
         <!-- Section Header -->
@@ -446,14 +438,14 @@
         </div>
 
         <!-- Portfolio Category Filters -->
-        <div class="flex items-center justify-start sm:justify-center overflow-x-auto pb-4 mb-10 sm:mb-12 no-scrollbar" role="region" aria-label="Portfolio Category Filters">
-          <div id="portfolioFilters" class="flex items-center gap-2 sm:gap-3 p-1.5 rounded-full bg-white/[0.03] border border-white/5 backdrop-blur-sm" role="tablist" aria-label="Portfolio Category Filters" data-i18n-aria="portfolio.filtersAria">
+        <div class="flex items-center overflow-x-auto pb-4 mb-10 sm:mb-12 no-scrollbar">
+          <div id="portfolioFilters" class="mx-auto flex shrink-0 items-center gap-2 sm:gap-3 p-1.5 rounded-full bg-white/[0.03] border border-white/5 backdrop-blur-sm" role="tablist" aria-label="Portfolio Category Filters" data-i18n-aria="portfolio.filtersAria">
             <!-- Dynamically populated filter buttons -->
           </div>
         </div>
 
         <!-- Portfolio Projects Grid -->
-        <div id="portfolioGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch" role="tabpanel" aria-labelledby="portfolioFilters" data-i18n-aria="portfolio.gridAria">
+        <div id="portfolioGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch" role="tabpanel" aria-labelledby="pfilter-all" tabindex="0">
           <!-- Dynamically populated portfolio project cards -->
         </div>
 
@@ -463,11 +455,7 @@
     <!-- ======================================================================= -->
     <!-- About Section (Phase 5)                                                 -->
     <!-- ======================================================================= -->
-    <section id="about" class="relative py-20 sm:py-24 lg:py-32 bg-[#121316] overflow-hidden" aria-label="About TRNDK">
-      <!-- Ambient Glow Elements -->
-      <div class="ambient-glow-red top-12 -left-20 rtl:-left-auto rtl:-right-20 pointer-events-none about-glow-red"></div>
-      <div class="ambient-glow-subtle bottom-10 right-10 rtl:right-auto rtl:left-10 pointer-events-none about-glow-cyan"></div>
-
+    <section id="about" class="relative py-20 sm:py-24 lg:py-32 overflow-hidden" aria-label="من نحن" data-i18n-aria="nav.about">
       <div class="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 z-10">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           
@@ -664,11 +652,7 @@
     <!-- ======================================================================= -->
     <!-- How We Work Section (Phase 6)                                           -->
     <!-- ======================================================================= -->
-    <section id="how-we-work" class="relative py-20 sm:py-24 lg:py-32 bg-[#121316] border-t border-white/5 overflow-hidden" aria-label="How We Work" data-i18n-aria="howWeWork.sectionAria">
-      <!-- Subtle Ambient Glow Elements -->
-      <div class="ambient-glow-red top-1/4 -right-28 rtl:-right-auto rtl:-left-28 opacity-20"></div>
-      <div class="ambient-glow-subtle bottom-10 left-10 rtl:left-auto rtl:right-10 opacity-25"></div>
-
+    <section id="how-we-work" class="relative py-20 sm:py-24 lg:py-32 border-t border-white/5 overflow-hidden" aria-label="How We Work" data-i18n-aria="howWeWork.sectionAria">
       <div class="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 z-10">
         
         <!-- Section Header -->
@@ -770,11 +754,7 @@
     <!-- ======================================================================= -->
     <!-- FAQ Section (Phase 7)                                                   -->
     <!-- ======================================================================= -->
-    <section id="faq" class="relative py-20 sm:py-24 lg:py-32 bg-[#121316]  overflow-hidden" aria-label="Frequently Asked Questions" data-i18n-aria="faq.sectionAria">
-      <!-- Ambient Glow Elements -->
-      <div class="ambient-glow-red top-1/3 -left-28 rtl:-left-auto rtl:-right-28 opacity-20"></div>
-      <div class="ambient-glow-subtle bottom-10 right-10 rtl:right-auto rtl:left-10 opacity-25"></div>
-
+    <section id="faq" class="relative py-20 sm:py-24 lg:py-32 overflow-hidden" aria-label="Frequently Asked Questions" data-i18n-aria="faq.sectionAria">
       <div class="relative max-w-4xl mx-auto px-5 sm:px-8 lg:px-12 z-10">
         
         <!-- Section Header -->
@@ -905,7 +885,7 @@
             <div id="faq-answer-5" role="region" aria-labelledby="faq-question-5" class="faq-content overflow-hidden max-h-0 opacity-0 transition-all duration-300 ease-in-out" hidden>
               <div class="px-5 pb-5 sm:px-6 sm:pb-6 pt-0 border-t border-white/5">
                 <p class="text-sm sm:text-base text-slate-300 leading-relaxed pt-4 font-normal">
-                  <span data-i18n="faq.a5">يمكنك التواصل معنا عبر نموذج طلب عرض السعر في الموقع، أو من خلال قنوات التواصل المباشرة المتاحة للاستفسار وبدء مناقشة مشروعك.</span>
+                  <span data-i18n="faq.a5">يمكنك التواصل معنا عبر البريد الإلكتروني أو تيليجرام لمناقشة مشروعك وطلب عرض سعر.</span>
                 </p>
               </div>
             </div>
@@ -917,16 +897,15 @@
     </section>
 
     <!-- ======================================================================= -->
-    <!-- Contact Section (Phase 8)                                               -->
+    <!-- Portfolio Gallery                                                       -->
     <!-- ======================================================================= -->
-    <section id="contact" class="relative py-20 sm:py-24 lg:py-32 bg-[#121316] overflow-hidden" aria-label="Contact Us" data-i18n-aria="contact.sectionAria">
-      <!-- Target anchor for quote CTAs -->
-      <div id="quote" class="absolute -top-20" aria-hidden="true"></div>
+    <section id="portfolio-gallery" class="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-14 lg:px-12" aria-labelledby="galleryTitle">
+      <h2 id="galleryTitle" class="mb-7 border-s-4 border-primary ps-4 text-3xl font-extrabold sm:mb-9 sm:text-5xl" data-i18n="gallery.title">معرض الأعمال</h2>
+      <div id="galleryGrid" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
 
-      <!-- Ambient Glow Elements -->
-      <div class="ambient-glow-red top-1/4 -right-28 rtl:-right-auto rtl:-left-28 opacity-20"></div>
-      <div class="ambient-glow-subtle bottom-10 left-10 rtl:left-auto rtl:right-10 opacity-25"></div>
-
+    <!-- Contact Section -->
+    <section id="contact" class="relative py-20 sm:py-24 lg:py-32 overflow-hidden" aria-label="Contact Us" data-i18n-aria="contact.sectionAria">
       <div class="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 z-10">
         
         <!-- Section Header -->
@@ -936,9 +915,10 @@
             <span data-i18n="contact.badge">تواصل معنا</span>
           </div>
           
-          <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight mb-4 leading-tight">
+          <h2 id="quote" class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight mb-4 leading-tight" tabindex="-1">
             <span data-i18n="contact.title">لنبدأ محادثة حول مشروعك القادم</span>
           </h2>
+          <p id="quoteServiceName" class="mb-4 text-sm font-semibold text-slate-200" hidden></p>
 
           <p class="text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
             <span data-i18n="contact.desc">فريقنا جاهز لمساعدتك في تحويل أفكارك إلى حلول رقمية وإبداعية تدعم نمو أعمالك. تواصل معنا عبر قنواتنا المعتمدة.</span>
@@ -964,7 +944,7 @@
                 <span data-i18n="contact.emailNote">نرد عادةً خلال 24 ساعة</span>
               </p>
             </div>
-            <a href="mailto:trendaak@gmail.com?subject=Inquiry from TRNDK Website" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-white/5 hover:bg-primary hover:text-white text-slate-200 border border-white/10 hover:border-primary transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary/50">
+            <a id="quoteEmail" href="mailto:trendaak@gmail.com" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-white/5 hover:bg-primary hover:text-white text-slate-200 border border-white/10 hover:border-primary transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary/50">
               <span data-i18n="contact.emailAction">إرسال بريد إلكتروني</span>
               <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -998,7 +978,7 @@
 
         </div>
 
-        <!-- Quotation Form Notice Banner (Draft pending approval) -->
+        <!-- Quotation contact options -->
         <div class="max-w-4xl mx-auto p-5 sm:p-6 rounded-2xl bg-white/[0.02] border border-white/5 flex flex-col sm:flex-row items-center gap-4 sm:gap-6 text-center sm:text-start mb-12">
           <div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -1008,7 +988,7 @@
           <div class="flex-1">
             <span class="inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white/5 text-slate-300 border border-white/10 mb-1.5" data-i18n="contact.quoteNoticeBadge">طلب عرض سعر</span>
             <p class="text-xs sm:text-sm text-slate-400 leading-relaxed font-normal">
-              <span data-i18n="contact.quoteNoticeText">نموذج التسعير المخصص قيد المراجعة والاعتماد. في الوقت الحالي، نرحب باستقبال متطلبات مشروعك مباشرة عبر البريد الإلكتروني أو تيليجرام لمناقشتها فوراً.</span>
+              <span data-i18n="contact.quoteNoticeText">لطلب عرض سعر، أرسل متطلبات مشروعك عبر البريد الإلكتروني أو تيليجرام.</span>
             </p>
           </div>
         </div>
@@ -1058,10 +1038,7 @@
   <!-- ========================================================================= -->
   <!-- Global Footer                                                             -->
   <!-- ========================================================================= -->
-  <footer class="relative bg-[#0E0F12] border-t border-white/10 text-slate-300 pt-16 pb-12 overflow-hidden" role="contentinfo" aria-label="Site Footer">
-    <!-- Subtle glow accent in footer -->
-    <div class="ambient-glow-red -bottom-32 start-1/2 -translate-x-1/2 opacity-15 pointer-events-none"></div>
-
+  <footer class="relative border-t border-white/10 text-slate-300 pt-16 pb-12 overflow-hidden" role="contentinfo" aria-label="تذييل الموقع" data-i18n-aria="footer.sectionAria">
     <div class="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 z-10">
       
       <!-- Top Grid: Brand & Nav Links -->
@@ -1109,7 +1086,7 @@
               </a>
             </li>
             <li>
-              <a href="#portfolio" class="nav-anchor text-slate-400 hover:text-white transition-colors">
+              <a href="#portfolio-gallery" class="nav-anchor text-slate-400 hover:text-white transition-colors">
                 <span data-i18n="footer.portfolio">أعمالنا</span>
               </a>
             </li>
@@ -1143,7 +1120,7 @@
       </div>
 
       <!-- Bottom Bar -->
-      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
         <p class="font-normal text-center sm:text-start">
           <span data-i18n="footer.copyright">© 2026 ترندك. جميع الحقوق محفوظة.</span>
         </p>
@@ -1160,10 +1137,73 @@
     </div>
   </footer>
 
-  <!-- Floating Toast Notification for Service Selection Hook -->
-  <aside id="serviceToast" class="fixed bottom-6 start-6 z-50 hidden max-w-md w-[calc(100%-3rem)] sm:w-auto" aria-live="polite" aria-atomic="true"></aside>
 
-  <!-- ES Module Entry -->
+  <!-- Portfolio PDF viewer -->
+  <dialog id="pdfViewer" class="pdf-viewer" aria-labelledby="pdfTitle">
+    <div class="pdf-layout">
+      <header class="pdf-header">
+        <button id="closeViewer" type="button" class="pdf-back" data-i18n-aria="gallery.backToGallery" autofocus>
+          <svg viewBox="0 0 24 24" class="rtl:rotate-180" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+          <span data-i18n="gallery.backToGallery">العودة إلى المعرض</span>
+        </button>
+        <h2 id="pdfTitle" dir="auto"></h2>
+        <div class="pdf-tools">
+          <div class="pdf-group">
+            <button id="previousPage" type="button" data-i18n-aria="gallery.previous" disabled>
+              <svg viewBox="0 0 24 24" class="rtl:rotate-180" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+            </button>
+            <div class="pdf-pages" dir="ltr">
+              <input id="pdfPage" type="number" min="1" step="1" value="1" inputmode="numeric" data-i18n-aria="gallery.page" disabled />
+              <span aria-hidden="true">/</span>
+              <span id="pdfPageCount">–</span>
+            </div>
+            <button id="nextPage" type="button" data-i18n-aria="gallery.next" disabled>
+              <svg viewBox="0 0 24 24" class="rtl:rotate-180" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </button>
+          </div>
+          <div class="pdf-group" dir="ltr">
+            <button id="zoomOut" type="button" data-i18n-aria="gallery.zoomOut" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+            </button>
+            <output id="zoomValue" data-i18n-aria="gallery.zoom">–</output>
+            <button id="zoomIn" type="button" data-i18n-aria="gallery.zoomIn" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
+            </button>
+          </div>
+          <div class="pdf-group">
+            <button id="fitPage" type="button" data-i18n-aria="gallery.fitPage" aria-pressed="true" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="4" width="10" height="16" rx="1"/><path d="M3 7V3h1M20 3h1v4M3 17v4h1m16 0h1v-4"/></svg>
+            </button>
+            <button id="fitWidth" type="button" data-i18n-aria="gallery.fitWidth" aria-pressed="false" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5v14M22 5v14M5 12h14m-11-3-3 3 3 3m8-6 3 3-3 3"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="pdf-extras">
+          <button id="pdfFullscreen" type="button" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="pdf-expand" d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/>
+              <path class="pdf-collapse" d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/>
+            </svg>
+          </button>
+          <button type="button" class="lang-toggle-btn" data-i18n-aria="nav.langAria">
+            <span class="lang-label" data-i18n="nav.langToggle">EN</span>
+          </button>
+        </div>
+      </header>
+      <div class="pdf-workspace">
+        <div id="pdfStage" dir="ltr" tabindex="0" role="region" aria-labelledby="pdfTitle">
+          <div id="pdfCanvasSlot" aria-live="polite"></div>
+        </div>
+        <div id="pdfStatus" role="status" hidden>
+          <span class="pdf-spinner" aria-hidden="true"></span>
+          <p id="pdfStatusMessage"></p>
+          <a id="pdfFallback" target="_blank" rel="noopener" data-i18n="gallery.openPdf" hidden>فتح ملف PDF</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
   <script type="module" src="/src/js/main.js"></script>
 </body>
 </html>

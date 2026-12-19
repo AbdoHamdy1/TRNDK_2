@@ -5,13 +5,15 @@ import { servicesManager } from './modules/services.js';
 import { portfolioManager } from './modules/portfolio.js';
 import { aboutManager } from './modules/about.js';
 import { faqManager } from './modules/faq.js';
+import { initPortfolioGallery } from './portfolio-gallery.js';
 
 function bootstrap() {
   languageManager.init();
+  trustedClientsManager.init();
   navigationManager.init();
-  trustedClientsManager.init([]); // Pending approved client assets
   servicesManager.init(languageManager.getCurrentLanguage());
   portfolioManager.init(languageManager.getCurrentLanguage());
+  initPortfolioGallery();
   aboutManager.init();
   faqManager.init();
 }

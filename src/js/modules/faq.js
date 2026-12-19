@@ -51,8 +51,7 @@ class FAQManager {
       });
     });
 
-    // Handle language change: if an item is open, dynamically update max-height to fit new language text
-    window.addEventListener('trndk:languageChanged', () => {
+    const resizeOpenAnswer = () => {
       this.items.forEach((item) => {
         const trigger = item.querySelector('.faq-trigger');
         const content = item.querySelector('.faq-content');
@@ -60,7 +59,9 @@ class FAQManager {
           content.style.maxHeight = content.scrollHeight + 'px';
         }
       });
-    });
+    };
+    window.addEventListener('trndk:languageChanged', resizeOpenAnswer);
+    window.addEventListener('resize', resizeOpenAnswer);
   }
 
   openItem(trigger, content, icon) {

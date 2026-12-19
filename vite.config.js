@@ -1,6 +1,10 @@
 import { defineConfig } from 'vite';
-import { resolve, extname, join } from 'path';
-import { existsSync, statSync, createReadStream, readdirSync, copyFileSync, mkdirSync } from 'fs';
+import { resolve, dirname, extname, join, relative, isAbsolute, sep } from 'path';
+import { existsSync, statSync, realpathSync, createReadStream, readdirSync, copyFileSync, mkdirSync } from 'fs';
+import { portfolioProjectsInventory } from './src/js/data/portfolio-assets-data.js';
+
+const siteRoot = resolve(__dirname, 'src/dev');
+const outDir = resolve(__dirname, 'dist');
 
 function copyDirRecursive(source, target) {
   if (!existsSync(target)) {
@@ -19,7 +23,7 @@ function copyDirRecursive(source, target) {
 }
 
 export default defineConfig({
-  root: resolve(__dirname, 'src/dev'),
+  root: siteRoot,
   base: './',
   resolve: {
     alias: {
@@ -37,12 +41,20 @@ export default defineConfig({
     {
       name: 'serve-and-copy-images',
       configureServer(server) {
+        const images = realpathSync(resolve(__dirname, 'images'));
         // Serve existing root images directory in development
         server.middlewares.use('/images', (req, res, next) => {
-          const cleanUrl = decodeURIComponent(req.url.split('?')[0].replace(/^\//, ''));
-          const filePath = resolve(__dirname, 'images', cleanUrl);
+          let filePath;
+          try {
+            const cleanUrl = decodeURIComponent(req.url.split('?')[0].replace(/^\//, ''));
+            filePath = realpathSync(resolve(images, cleanUrl));
+          } catch {
+            return next();
+          }
+          const imagePath = relative(images, filePath);
+          if (!imagePath || imagePath === '..' || imagePath.startsWith('..' + sep) || isAbsolute(imagePath)) return next();
 
-          if (existsSync(filePath) && !statSync(filePath).isDirectory()) {
+          if (statSync(filePath).isFile()) {
             const ext = extname(filePath).toLowerCase();
             const mimeTypes = {
               '.png': 'image/png',
@@ -63,15 +75,47 @@ export default defineConfig({
       closeBundle() {
         // Copy existing root images to dist/images for production Apache deployment & preview
         const srcImages = resolve(__dirname, 'images');
-        const distImages = resolve(__dirname, 'dist/images');
+        const distImages = resolve(outDir, 'images');
         if (existsSync(srcImages)) {
           copyDirRecursive(srcImages, distImages);
         }
       },
     },
+    {
+      name: 'copy-portfolio-assets',
+      apply: 'build',
+      closeBundle() {
+        for (const { file, cover } of portfolioProjectsInventory) {
+          for (const asset of [file, cover]) {
+            const destination = resolve(outDir, asset);
+            mkdirSync(dirname(destination), { recursive: true });
+            copyFileSync(resolve(siteRoot, asset), destination);
+          }
+        }
+
+        const pdfjs = resolve(__dirname, 'node_modules/pdfjs-dist');
+        const resources = resolve(outDir, 'assets/pdfjs');
+        for (const directory of ['cmaps', 'iccs', 'standard_fonts']) {
+          copyDirRecursive(resolve(pdfjs, directory), resolve(resources, directory));
+        }
+        const wasm = resolve(resources, 'wasm');
+        mkdirSync(wasm, { recursive: true });
+        for (const asset of readdirSync(resolve(pdfjs, 'wasm'))) {
+          if (!asset.startsWith('quickjs-')) {
+            copyFileSync(resolve(pdfjs, 'wasm', asset), resolve(wasm, asset));
+          }
+        }
+        copyFileSync(resolve(pdfjs, 'LICENSE'), resolve(resources, 'LICENSE'));
+      },
+    },
   ],
   build: {
-    outDir: resolve(__dirname, 'dist'),
+    outDir,
     emptyOutDir: true,
+    assetsInlineLimit(filePath) {
+      if (dirname(resolve(filePath)) === resolve(__dirname, 'src/dev/assets/clients') && extname(filePath) === '.svg') {
+        return false;
+      }
+    },
   },
 });

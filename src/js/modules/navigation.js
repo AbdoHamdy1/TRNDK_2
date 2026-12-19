@@ -3,7 +3,7 @@
  * Handles sticky glassmorphic navbar transitions on scroll,
  * accessible mobile drawer with ARIA attributes and scroll lock,
  * keyboard navigation (Escape key handling),
- * and automatic active section highlighting via IntersectionObserver.
+ * and automatic active section highlighting as the page scrolls.
  */
 
 class NavigationManager {
@@ -16,16 +16,16 @@ class NavigationManager {
     this.navLinks = [];
     this.isOpen = false;
     this.activeSectionId = null;
-    this.sectionObserver = null;
-    this.visibleSections = new Map();
-    this.sectionIds = ['home', 'services', 'portfolio', 'about', 'how-we-work', 'faq', 'contact'];
     this.sectionToNavMap = {
       home: 'home',
+      trustedClients: 'trustedClients',
       services: 'services',
-      portfolio: 'portfolio',
+      portfolio: 'portfolio-gallery',
       about: 'about',
       'how-we-work': 'about',
       faq: 'about',
+      'portfolio-gallery': 'portfolio-gallery',
+      quote: 'contact',
       contact: 'contact'
     };
   }
@@ -37,6 +37,7 @@ class NavigationManager {
     this.mobileBackdrop = document.getElementById('mobileNavBackdrop');
     this.mobileCloseBtn = document.getElementById('mobileCloseBtn');
     this.navLinks = document.querySelectorAll('.nav-link');
+    this.drawerBackground = document.querySelectorAll('body > header, body > main, body > footer');
 
     this.bindScroll();
     this.bindMobileDrawer();
@@ -81,25 +82,37 @@ class NavigationManager {
       });
     }
 
-    // Keyboard support: Escape closes drawer
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && this.isOpen) {
+    this.mobileDrawer.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
         this.closeDrawer();
-        this.mobileToggle?.focus();
+      } else if (e.key === 'Tab') {
+        const controls = Array.from(this.mobileDrawer.querySelectorAll('a[href], button'));
+        const first = controls[0];
+        const last = controls.at(-1);
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     });
 
-    // Close when clicking any link inside drawer
     this.mobileDrawer.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
-        this.closeDrawer();
+        this.closeDrawer(false);
       });
+    });
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
+      if (e.matches && this.isOpen) this.closeDrawer(false);
     });
   }
 
   openDrawer() {
     this.isOpen = true;
-    this.mobileDrawer.classList.remove('invisible', 'translate-x-full', '-translate-x-full', 'pointer-events-none', 'opacity-0');
+    this.mobileDrawer.classList.remove('invisible', 'ltr:translate-x-full', 'rtl:-translate-x-full', 'pointer-events-none', 'opacity-0');
     this.mobileDrawer.classList.add('translate-x-0', 'opacity-100');
     
     if (this.mobileBackdrop) {
@@ -108,21 +121,19 @@ class NavigationManager {
     }
 
     this.mobileToggle?.setAttribute('aria-expanded', 'true');
-    document.body.style.overflow = 'hidden';
-
-    // Focus close button for screen reader / keyboard accessibility
-    setTimeout(() => {
-      this.mobileCloseBtn?.focus();
-    }, 150);
+    this.drawerBackground.forEach(section => { section.inert = true; });
+    this.mobileDrawer.inert = false;
+    window.requestAnimationFrame(() => {
+      if (this.isOpen) this.mobileCloseBtn?.focus({ preventScroll: true });
+    });
   }
 
-  closeDrawer() {
+  closeDrawer(restoreFocus = true) {
     this.isOpen = false;
-    const isRtl = document.documentElement.getAttribute('dir') === 'rtl';
-    
-    // In RTL, drawer slides off to the right (translate-x-full); in LTR, to the right or left
+    this.mobileDrawer.inert = true;
+    this.drawerBackground.forEach(section => { section.inert = false; });
     this.mobileDrawer.classList.remove('translate-x-0', 'opacity-100');
-    this.mobileDrawer.classList.add(isRtl ? 'translate-x-full' : '-translate-x-full', 'opacity-0', 'pointer-events-none');
+    this.mobileDrawer.classList.add('ltr:translate-x-full', 'rtl:-translate-x-full', 'opacity-0', 'pointer-events-none');
 
     setTimeout(() => {
       if (!this.isOpen && this.mobileDrawer) {
@@ -141,7 +152,7 @@ class NavigationManager {
     }
 
     this.mobileToggle?.setAttribute('aria-expanded', 'false');
-    document.body.style.overflow = '';
+    if (restoreFocus) this.mobileToggle?.focus({ preventScroll: true });
   }
 
   toggleDrawer() {
@@ -153,66 +164,33 @@ class NavigationManager {
   }
 
   bindAnchorScroll() {
-    // Smooth scrolling for navigation anchors with header offset
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', (e) => {
-        const targetId = anchor.getAttribute('href');
-        if (!targetId || targetId === '#') return;
+    document.addEventListener('click', (e) => {
+      const anchor = e.target.closest('a[href^="#"]');
+      if (!anchor || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
 
-        const targetEl = document.querySelector(targetId);
-        if (targetEl) {
-          e.preventDefault();
-          const cleanId = targetId.replace('#', '');
-          if (this.sectionToNavMap && this.sectionToNavMap[cleanId]) {
-            this.setActiveLink(this.sectionToNavMap[cleanId]);
-          }
+      const target = document.getElementById(anchor.hash.slice(1));
+      if (!target) return;
+      e.preventDefault();
 
-          targetEl.scrollIntoView({ behavior: 'smooth' });
+      const mapped = this.sectionToNavMap[target.id];
+      if (mapped) this.setActiveLink(mapped);
 
-          // Update browser history hash without jumping
-          if (window.history && window.history.pushState) {
-            window.history.pushState(null, null, targetId);
-          }
-        }
-      });
+      const focusTarget = target.querySelector('h1, h2') || target;
+      if (!focusTarget.hasAttribute('tabindex')) focusTarget.tabIndex = -1;
+      focusTarget.focus({ preventScroll: true });
+      target.scrollIntoView();
+      if (window.location.hash !== anchor.hash) {
+        window.history.pushState(null, '', anchor.hash);
+      }
     });
   }
 
   initSectionSpy() {
-    this.navLinks = document.querySelectorAll('.nav-link');
+    this.sections = Array.from(document.querySelectorAll('main section[id]'))
+      .filter(section => Object.hasOwn(this.sectionToNavMap, section.id));
 
-    // 1. Setup IntersectionObserver
-    const observerOptions = {
-      root: null,
-      rootMargin: '-85px 0px -40% 0px',
-      threshold: [0, 0.2, 0.4, 0.6, 0.8, 1.0]
-    };
-
-    const handleIntersect = (entries) => {
-      entries.forEach(entry => {
-        const id = entry.target.id;
-        if (entry.isIntersecting) {
-          this.visibleSections.set(id, entry.intersectionRatio);
-        } else {
-          this.visibleSections.delete(id);
-        }
-      });
-      this.updateActiveSection();
-    };
-
-    if ('IntersectionObserver' in window) {
-      this.sectionObserver = new IntersectionObserver(handleIntersect, observerOptions);
-      this.sectionIds.forEach(id => {
-        const el = document.getElementById(id);
-        if (el) {
-          this.sectionObserver.observe(el);
-        }
-      });
-    }
-
-    // 2. Scroll listener for boundary handling and fallback
     let scrollTicking = false;
-    window.addEventListener('scroll', () => {
+    const queueUpdate = () => {
       if (!scrollTicking) {
         window.requestAnimationFrame(() => {
           this.updateActiveSection();
@@ -220,9 +198,10 @@ class NavigationManager {
         });
         scrollTicking = true;
       }
-    }, { passive: true });
+    };
+    window.addEventListener('scroll', queueUpdate, { passive: true });
+    window.addEventListener('resize', queueUpdate);
 
-    // 3. Handle initial hash or initial home activation
     window.addEventListener('hashchange', () => {
       this.handleHashNavigation();
     });
@@ -259,38 +238,17 @@ class NavigationManager {
       return;
     }
 
-    // Intersecting visible sections check
-    let bestId = null;
-    let maxRatio = -1;
-
-    for (const [id, ratio] of this.visibleSections.entries()) {
-      if (ratio > maxRatio) {
-        maxRatio = ratio;
-        bestId = id;
-      }
-    }
-
-    if (bestId && this.sectionToNavMap[bestId]) {
-      this.setActiveLink(this.sectionToNavMap[bestId]);
-      return;
-    }
-
-    // Fallback: Check section positions relative to navbar header reading line
+    // Track the section reached just below the fixed header in document order.
     const headerLine = 120;
     let currentId = 'home';
-    for (const id of this.sectionIds) {
-      const el = document.getElementById(id);
-      if (el) {
-        const top = el.getBoundingClientRect().top;
-        if (top <= headerLine) {
-          currentId = id;
-        }
+    for (const section of this.sections) {
+      const bounds = section.getBoundingClientRect();
+      if (bounds.height > 0 && bounds.top <= headerLine) {
+        currentId = section.id;
       }
     }
 
-    if (this.sectionToNavMap[currentId]) {
-      this.setActiveLink(this.sectionToNavMap[currentId]);
-    }
+    this.setActiveLink(this.sectionToNavMap[currentId]);
   }
 
   setActiveLink(targetId) {
@@ -301,7 +259,7 @@ class NavigationManager {
     this.navLinks.forEach(link => {
       if (link.getAttribute('href') === targetHref) {
         link.classList.add('nav-link-active');
-        link.setAttribute('aria-current', 'page');
+        link.setAttribute('aria-current', 'location');
       } else {
         link.classList.remove('nav-link-active');
         link.removeAttribute('aria-current');

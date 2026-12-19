@@ -83,15 +83,16 @@ class PortfolioManager {
         const targetTab = tabs[newIndex];
         const newFilter = targetTab.getAttribute('data-filter');
         this.setFilter(newFilter);
-        targetTab.focus();
       });
     }
   }
 
   setFilter(filterId) {
     if (this.activeFilter === filterId) return;
+    const focusWasInFilters = this.filtersContainer?.contains(document.activeElement);
     this.activeFilter = filterId;
     this.render();
+    if (focusWasInFilters) this.filtersContainer.querySelector('[aria-selected="true"]')?.focus();
   }
 
   render() {
@@ -137,6 +138,7 @@ class PortfolioManager {
 
   renderGrid() {
     if (!this.gridContainer) return;
+    this.gridContainer.setAttribute('aria-labelledby', 'pfilter-' + this.activeFilter);
 
     const filtered = this.activeFilter === 'all'
       ? portfolioProjects
