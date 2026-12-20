@@ -250,52 +250,37 @@ class ServicesManager {
 
     const isAr = this.currentLang === 'ar';
     const quoteText = isAr ? 'طلب عرض سعر' : 'Request a Quote';
-    this.gridContainer.innerHTML = visibleServices.map(service => {
+    this.gridContainer.innerHTML = visibleServices.map((service, index) => {
       const title = isAr ? service.titleAr : service.titleEn;
       const desc = isAr ? service.descriptionAr : service.descriptionEn;
 
       return `
-        <article class="flex flex-col h-full bg-[#1A1C20] border border-white/10 rounded-2xl overflow-hidden hover:border-primary/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/5 group" data-service-id="${service.id}">
-          
-          <!-- Service Visual -->
-          <div class="relative aspect-video w-full overflow-hidden bg-black/40">
-            <img
-              src="${service.image}"
-              alt="${title}"
-              loading="lazy"
-              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#1A1C20] via-transparent to-transparent opacity-60"></div>
-          </div>
-
-          <!-- Service Content Body -->
-          <div class="p-5 sm:p-6 flex flex-col flex-1">
-            <h4 class="text-base sm:text-lg font-bold text-white mb-2 line-clamp-1 group-hover:text-primary transition-colors" title="${title}">
+        <article class="service-card relative flex h-full min-h-[210px] flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#1A1C20] p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5 group" data-service-id="${service.id}" style="--card-delay: ${Math.min(index, 5) * 45}ms">
+          <div class="service-card-copy flex flex-1 flex-col">
+            <div class="mb-4 flex items-start justify-between gap-4">
+              <h4 class="text-base sm:text-lg font-bold leading-snug text-white group-hover:text-primary transition-colors">
               ${title}
-            </h4>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6 flex-1 line-clamp-3">
+              </h4>
+              <span class="shrink-0 text-xs font-mono font-semibold text-primary/80" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
+            </div>
+            <p class="text-sm text-slate-300 leading-relaxed mb-6 flex-1">
               ${desc}
             </p>
 
-            <!-- Card Actions -->
-            <div class="flex flex-col gap-2.5 mt-auto pt-4 border-t border-white/5">
-              <!-- Primary: Request Quote -->
+            <div class="mt-auto pt-4 border-t border-white/10">
               <a
                 href="#quote"
                 data-action="quote"
                 data-service-id="${service.id}"
-                class="w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-primary hover:bg-[#B8282C] text-white shadow-md shadow-primary/20 hover:shadow-primary/30 transition-all duration-200 flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-primary/50 cursor-pointer"
+                class="w-full min-h-[44px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-primary hover:bg-[#B8282C] text-white transition-colors duration-200 flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-primary/50 cursor-pointer"
               >
                 <span>${quoteText}</span>
                 <svg class="w-3.5 h-3.5 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>
               </a>
-
             </div>
-
           </div>
-
         </article>
       `;
     }).join('');
